@@ -3,8 +3,7 @@
  * 例如：1 -> "001", 42 -> "042"
  */
 export function formatQueueNumber(num) {
-  // TODO: 實作這個函數
-  return ""
+  return num.toString().padStart(3, "0")
 }
 
 /**
@@ -15,8 +14,13 @@ export function formatQueueNumber(num) {
  * skipped -> "過號"
  */
 export function getStatusLabel(status) {
-  // TODO: 實作這個函數
-  return ""
+  const labels = {
+    waiting: "等候中",
+    "in-progress": "看診中",
+    completed: "已完成",
+    skipped: "過號"
+  }
+  return labels[status]
 }
 
 /**
@@ -26,6 +30,12 @@ export function getStatusLabel(status) {
  * 60+ 分鐘 -> "約 X 小時"
  */
 export function formatWaitTime(minutes) {
-  // TODO: 實作這個函數
-  return ""
+  if (minutes === 0) {
+    return "即將叫號"
+  }
+  if (minutes < 60) {
+    return `約 ${minutes} 分鐘`
+  }
+  const hours = minutes / 60
+  return `約 ${hours} 小時`
 }
