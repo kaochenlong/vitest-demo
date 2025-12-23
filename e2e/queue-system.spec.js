@@ -17,7 +17,7 @@ test("應該顯示「等候中」的病患卡片", async ({ page }) => {
 
 test("點擊「下一位」按鈕後號碼應該增加", async ({ page }) => {
   // 找到目前的號碼
-  const currentBadge = page.locator('[data-testid="queue-badge"]').first()
+  const currentBadge = page.locator('[data-testid="current-number"]')
   const initialText = await currentBadge.textContent()
 
   // 點擊下一位按鈕

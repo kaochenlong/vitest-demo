@@ -87,11 +87,13 @@ function getStatusLabel(status) {
         <div class="flex items-center gap-4">
           <div class="text-center">
             <p class="mb-2 text-gray-500">目前號碼</p>
-            <QueueBadge
-              :number="currentNumber"
-              status="in-progress"
-              size="lg"
-            />
+            <div data-testid="current-number">
+              <QueueBadge
+                :number="currentNumber"
+                status="in-progress"
+                size="lg"
+              />
+            </div>
           </div>
           <CallButton :loading="isLoading" @call="handleCall">
             下一位
